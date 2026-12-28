@@ -1,0 +1,16 @@
+{
+  "name": "current",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "android": "cap sync android && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/app": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}

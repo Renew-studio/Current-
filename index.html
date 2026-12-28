@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Current</title>
+<meta name="claude:search" content="Current is a puzzle game where you rotate wire tiles until power from the battery reaches every lamp. A bright cartoon menu with bubbly letters and a smiling light bulb leads to a hundred levels across ten worlds, each with its own backdrop, wires and lamps and an endless mode, with Hint, Scan and Surge abilities, star ratings, a coin shop, three-round races by code, boss levels, achievements and an endless ranking. It is a pipe-rotation or Net puzzle styled as a green circuit board in a brushed metal frame on a wooden workbench, with copper cables, glass bulbs and a battery.">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#3a22a6">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<radialGradient id="metal" cx=".35" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b8c0c4"/><stop offset="1" stop-color="#596267"/></radialGradient>
+<radialGradient id="glass" cx=".4" cy=".35" r=".7"><stop stop-color="#d5e8ea"/><stop offset="1" stop-color="#46605f"/></radialGradient>
+<radialGradient id="hot"><stop stop-color="#fff"/><stop offset=".45" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9a1f"/></radialGradient>
+<linearGradient id="cell" x2="0" y2="1"><stop stop-color="#222"/><stop offset=".25" stop-color="#8a8f94"/><stop offset=".5" stop-color="#34383c"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+<linearGradient id="cu" x2="0" y2="1"><stop stop-color="#5a2d0c"/><stop offset=".25" stop-color="#ffd0a0"/><stop offset=".55" stop-color="#b9682a"/><stop offset="1" stop-color="#3a1a06"/></linearGradient>
+<radialGradient id="brass" cx=".35" cy=".3" r=".8"><stop stop-color="#fff3c4"/><stop offset=".5" stop-color="#c79a3e"/><stop offset="1" stop-color="#5d4214"/></radialGradient>
+<radialGradient id="halo"><stop offset=".3" stop-color="#ffc845" stop-opacity=".9"/><stop offset="1" stop-color="#ffc845" stop-opacity="0"/></radialGradient>
+</svg>
+<div id="intro"><svg viewBox="0 0 100 100" fill="none" stroke="#ffc845" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 50a30 30 0 0 1 52-20M72 12v18H54M80 50a30 30 0 0 1-52 20M28 88V70h18"/></svg><b>renew studio</b><span>presents</span></div>
+<div id="win" hidden><div><h2>Solved!</h2><p id="stars"></p><p id="prize"></p><button type="button" class="big" id="next" style="--h:30"></button><button type="button" class="big" id="home" style="--h:210">Menu</button></div></div>
+<div id="opts" class="modal" hidden><div class="panel"><button type="button" class="x" aria-label="Close">✕</button><h2>Settings</h2><div class="row"><button type="button" id="snd"></button><button type="button" id="mus"></button></div><label>Vibration<input type="range" id="vib" min="0" max="60" step="5"></label><button type="button" class="big" id="shome" style="--h:130">🏠 Home</button><button type="button" class="big" id="replay" style="--h:130">↻ Replay</button><button type="button" class="big" id="skin" style="--h:195"></button><button type="button" class="big" id="more" hidden style="--h:290">🎮 More games</button><button type="button" class="big" id="reset" style="--h:0">Reset progress</button></div></div>
+<div id="racebox" class="modal" hidden><div class="panel"><button type="button" class="x" aria-label="Close">✕</button><h2>Race</h2><p>3 rounds. The fastest total time wins.</p><button type="button" class="big" id="newrace" style="--h:325">Start a new race</button><input id="code" aria-label="Friend’s code" placeholder="Friend’s code"><button type="button" class="big" id="join" style="--h:30">Accept challenge</button></div></div>
+<div id="trophy" class="modal" hidden><div class="panel"><button type="button" class="x" aria-label="Close">✕</button><h2>Ranking and trophies</h2><div id="tlist"></div></div></div>
+<div id="pause" class="modal" hidden><div class="panel"><h2>Paused</h2><button type="button" class="big" id="resume" style="--h:130">▶ Resume</button><button type="button" class="big" id="again" style="--h:30">↻ Restart</button><button type="button" class="big" id="pmap" style="--h:195">★ Levels</button><button type="button" class="big" id="pset" style="--h:275">⚙ Settings</button><button type="button" class="big" id="phome" style="--h:325">🏠 Home</button></div></div>
+<div id="howinstall" class="modal" hidden><div class="panel"><button type="button" class="x" aria-label="Close">✕</button><h2>Install</h2><p id="steps"></p></div></div>
+<div id="toast" role="status" hidden></div>
+<main>
+<section id="menu">
+<div class="top"><span><i class="coin"></i> <b class="bank"></b></span><button type="button" class="gear" aria-label="Settings"></button></div>
+<h1 class="logo" aria-label="Current"></h1>
+<p>Light every lamp</p>
+<svg id="buddy" viewBox="0 0 200 180" aria-hidden="true">
+<circle cx="100" cy="70" r="70" fill="url(#halo)"/>
+<g fill="none" stroke="#2a1c5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M60 92Q30 90 30 58M140 92q30 6 30 34M86 150v18h-10M114 150v18h10"/>
+<path d="M100 14c-32 0-52 24-50 52 2 25 24 31 28 54h44c4-23 26-29 28-54 2-28-18-52-50-52z" fill="url(#hot)"/>
+<rect x="76" y="120" width="48" height="32" rx="8" fill="url(#metal)"/>
+<path d="M76 131h48M76 141h48M82 88q18 18 36 0"/>
+<circle cx="30" cy="54" r="8" fill="#ffe27a"/><circle cx="170" cy="130" r="8" fill="#ffe27a"/>
+</g>
+<g fill="#2a1c5c"><ellipse cx="82" cy="66" rx="7" ry="10"/><ellipse cx="118" cy="66" rx="7" ry="10"/></g>
+<g fill="#fff"><circle cx="85" cy="62" r="3"/><circle cx="121" cy="62" r="3"/></g>
+</svg>
+<div id="wins"></div>
+<button type="button" class="big" id="gift" style="--h:200">🎁 Daily gift +50</button>
+<button type="button" class="big" id="play" style="--h:130"></button>
+<div class="grid"><button type="button" class="big" id="toMap" style="--h:30">★ Levels</button>
+<button type="button" class="big" id="endless" style="--h:325">⚡ Endless</button>
+<button type="button" class="big" id="toRace" style="--h:200">🏁 Race</button>
+<button type="button" class="big" id="toShop" style="--h:275">🛒 Shop</button>
+<button type="button" class="big" id="toTrophy" style="--h:45">🏆 Trophies</button>
+<button type="button" class="big" id="mset" style="--h:210">⚙ Settings</button>
+<button type="button" class="big" id="install" style="--h:170">⬇ Install app</button>
+<details><summary class="big" style="--h:145">? How to play</summary><p>Tap a tile to turn it. Connect the wires so power from the battery reaches every lamp and every tile. Hint turns one tile the right way, Scan marks the wrong tiles, and Surge fixes a tile and its neighbors. Win in fewer turns for more stars and coins. A new trick arrives every 10 levels. Each power you use costs a star.</p></details></div>
+</section>
+<section id="pick" hidden>
+<div class="bar"><button type="button" class="back">‹ Menu</button><span>Levels</span></div>
+<div id="levels" role="group" aria-label="Choose a level"></div>
+</section>
+<section id="shop" hidden>
+<div class="bar"><button type="button" class="back">‹ Menu</button><span><i class="coin"></i> <b class="bank"></b></span></div>
+<h2>Powers</h2><div id="goods"></div>
+<h2>Backgrounds</h2><div id="themes"></div>
+<button type="button" class="big" id="ad" style="--h:145" hidden>▶ Watch ad, get 50</button>
+</section>
+<section id="game" hidden>
+<div class="bar"><button type="button" class="back">‹ Back</button><span id="level"></span><span id="time"></span><span><i class="coin"></i> <b class="bank"></b></span><button type="button" id="pbtn" aria-label="Pause">❚❚</button></div>
+<div id="boss" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3l11 20 22-8-6 23 20 12-20 10 7 24-23-6-11 19-11-19-23 6 7-24L3 50l20-12-6-23 22 8z" fill="#b23bff" stroke="#2a0a4a" stroke-width="4"/><circle cx="50" cy="45" r="14" fill="#fff"/><circle cx="53" cy="47" r="6" fill="#2a0a4a"/><path d="M35 65q15 14 30 0" fill="none" stroke="#2a0a4a" stroke-width="5"/></svg><div><b>Glitch</b> <span id="taunt">You can’t light them all!</span><div class="hp"><i id="hp"></i></div></div></div>
+<div id="frame"><div id="board"></div></div>
+<div id="powers"></div>
+<div class="row"><button type="button" id="undo">↶ Undo</button><button type="button" id="new">Restart level</button></div>
+<p id="info" aria-live="polite"></p>
+</section>
+</main>
+<script src="game.js"></script>
+<script>if("serviceWorker" in navigator&&!window.Capacitor)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
